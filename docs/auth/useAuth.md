@@ -1,0 +1,15 @@
+register関数
+引数として受け取ったusername,email,passwordをbodyにつけてfetchApi関数でAPIを叩く関数
+API処理が問題なければローカルストレージにトークンを保存して/foodsページへ飛ばす
+!res.ok,!data.token,catchの3パターンでエラーハンドリングを分けている
+
+login関数
+引数として受け取ったemail,passwordをbodyにつけてfetchApi関数でAPIを叩く関数
+API処理が問題なければローカルストレージにトークンを保存して/foodsページに飛ばす
+!res.ok,!data.token,catchの3パターンでエラーハンドリングを分けている
+
+logout関数
+ローカルストレージからトークンを削除して/loginページへ飛ばす
+
+error
+条件によってメッセージを出し分ける
