@@ -1,4 +1,0 @@
-UnauthorizedErrorクラス
-Errorクラスを拡張したクラス。
-
-getBearerToken関数

@@ -1,6 +1,0 @@
-POST
-リクエストメッセージのbodyからusername,email,passwordを取り出して適切な形か確認する
-User.findOne()でusername,emailどちらも重複がないことを確認する
-重複がなければパスワードはハッシュ化してUser.create()でデータベースへ登録する
-signToken関数でトークンを作成する
-返り値はトークンとid,username,emailをプロパティとして持つuserオブジェクトの二つ

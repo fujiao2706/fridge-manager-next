@@ -1,6 +1,0 @@
-signToken関数
-signメソッドはpayload,秘密鍵,オプションで期限等を引数として取り、JWT文字列を返す
-
-verifyToken関数
-トークンを引数として受け取りverifyメソッドの返り値から必要なuserId,usernameを取り出して返している
-verifyメソッドはデコードされたpayloadを返す
