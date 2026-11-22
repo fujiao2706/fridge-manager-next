@@ -80,7 +80,7 @@ npm run dev
 | `POST`   | `/api/auth/register` | 不要 | ユーザー登録。`username`、`email`、`password`      |
 | `POST`   | `/api/auth/login`    | 不要 | ログイン。`email`、`password`                      |
 | `GET`    | `/api/foods`         | 必要 | 自分の食材一覧                                     |
-| `POST`   | `/api/foods`         | 必要 | 食材の作成。`name`、`quantity`（0 以上）           |
+| `POST`   | `/api/foods`         | 必要 | 食材の作成。`name`、`quantity`（1 以上）           |
 | `PUT`    | `/api/foods/[id]`    | 必要 | 食材の名前または数量を更新                         |
 | `DELETE` | `/api/foods/[id]`    | 必要 | 食材の削除                                         |
 | `GET`    | `/api/recipes`       | 必要 | 自分のレシピ一覧                                   |

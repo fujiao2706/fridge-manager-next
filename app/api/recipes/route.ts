@@ -37,17 +37,14 @@ export const POST = withAuth(async (request, _context, user) => {
   const { recipeName, ingredients } = body;
 
   if (typeof recipeName !== "string" || !recipeName.trim()) {
-    return NextResponse.json(
-      { message: "recipeName is required" },
-      { status: 400 },
-    );
+    return NextResponse.json({ message: "料理名は必須です" }, { status: 400 });
   }
 
   if (!isValidIngredients(ingredients)) {
     return NextResponse.json(
       {
         message:
-          "ingredients must be a non-empty array of { name, quantity >= 0}",
+          "材料は1件以上必要です 各材料には名前と1以上の数量を指定してください",
       },
       { status: 400 },
     );

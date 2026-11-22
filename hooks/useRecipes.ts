@@ -24,26 +24,20 @@ export function useRecipes() {
   }, []);
 
   useEffect(() => {
-    let active = true;
-
     fetchWithAuth("/recipes")
       .then(async (response) => {
         const data = (await response.json()) as RecipesResponse;
 
-        if (active && response.ok) {
+        if (response.ok) {
           setRecipes(data.recipes ?? []);
         }
       })
       .catch(() => {
-        if (active) setRecipes([]);
+        setRecipes([]);
       })
       .finally(() => {
-        if (active) setIsLoading(false);
+        setIsLoading(false);
       });
-
-    return () => {
-      active = false;
-    };
   }, []);
 
   return { recipes, isLoading, fetchRecipes };

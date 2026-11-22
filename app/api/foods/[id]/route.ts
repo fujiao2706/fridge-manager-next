@@ -8,7 +8,10 @@ export const PUT = withAuth(async (request, context, user) => {
   const { id } = await context.params;
 
   if (!mongoose.isValidObjectId(id)) {
-    return NextResponse.json({ message: "Invalid id" }, { status: 400 });
+    return NextResponse.json(
+      { message: "食材の指定が正しくありません" },
+      { status: 400 },
+    );
   }
 
   const body = await request.json();
@@ -16,7 +19,10 @@ export const PUT = withAuth(async (request, context, user) => {
 
   if (body.name !== undefined) {
     if (typeof body.name !== "string" || !body.name.trim()) {
-      return NextResponse.json({ message: "Invalid name" }, { status: 400 });
+      return NextResponse.json(
+        { message: "食材名を入力してください" },
+        { status: 400 },
+      );
     }
     updates.name = body.name.trim();
   }
@@ -28,7 +34,7 @@ export const PUT = withAuth(async (request, context, user) => {
       body.quantity < 0
     ) {
       return NextResponse.json(
-        { message: "quantity must be a number >= 0" },
+        { message: "数量は0以上の数値にしてください" },
         { status: 400 },
       );
     }
@@ -37,7 +43,7 @@ export const PUT = withAuth(async (request, context, user) => {
 
   if (Object.keys(updates).length === 0) {
     return NextResponse.json(
-      { message: "No fields to update" },
+      { message: "更新する項目がありません" },
       { status: 400 },
     );
   }
@@ -51,17 +57,23 @@ export const PUT = withAuth(async (request, context, user) => {
   );
 
   if (!food) {
-    return NextResponse.json({ message: "Food not found" }, { status: 404 });
+    return NextResponse.json(
+      { message: "食材が見つかりません" },
+      { status: 404 },
+    );
   }
 
   return NextResponse.json({ food });
 });
 
-export const DELETE = withAuth(async (_request, isContext, user) => {
-  const { id } = await isContext.params;
+export const DELETE = withAuth(async (_request, context, user) => {
+  const { id } = await context.params;
 
   if (!mongoose.isValidObjectId(id)) {
-    return NextResponse.json({ message: "Invalid id" }, { status: 400 });
+    return NextResponse.json(
+      { message: "食材の指定が正しくありません" },
+      { status: 400 },
+    );
   }
 
   await connectDB();
@@ -72,8 +84,11 @@ export const DELETE = withAuth(async (_request, isContext, user) => {
   });
 
   if (!food) {
-    return NextResponse.json({ message: "Food not found" }, { status: 404 });
+    return NextResponse.json(
+      { message: "食材が見つかりません" },
+      { status: 404 },
+    );
   }
 
-  return NextResponse.json({ message: "Deleted" });
+  return NextResponse.json({ message: "削除しました" });
 });

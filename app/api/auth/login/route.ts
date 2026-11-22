@@ -11,7 +11,7 @@ export async function POST(request: Request) {
 
     if (typeof email !== "string" || typeof password !== "string") {
       return NextResponse.json(
-        { message: "email and password are required" },
+        { message: "メールアドレスとパスワードは必須です" },
         { status: 400 },
       );
     }
@@ -21,7 +21,7 @@ export async function POST(request: Request) {
     const user = await User.findOne({ email });
     if (!user) {
       return NextResponse.json(
-        { message: "Invalid credentials" },
+        { message: "メールアドレスまたはパスワードが正しくありません" },
         { status: 401 },
       );
     }
@@ -29,7 +29,7 @@ export async function POST(request: Request) {
     const ok = await bcrypt.compare(password, user.password);
     if (!ok) {
       return NextResponse.json(
-        { message: "Invalid credentials" },
+        { message: "メールアドレスまたはパスワードが正しくありません" },
         { status: 401 },
       );
     }
@@ -48,9 +48,9 @@ export async function POST(request: Request) {
       },
     });
   } catch (error) {
-    console.error("Login failed:", error);
+    console.error("ログイン通信に失敗しました", error);
     return NextResponse.json(
-      { message: "Internal server error" },
+      { message: "サーバー内部でエラーが発生しました" },
       { status: 500 },
     );
   }

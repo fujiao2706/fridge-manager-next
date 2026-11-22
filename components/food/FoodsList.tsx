@@ -8,7 +8,7 @@ export default function FoodsList() {
   const { foods, isLoading, fetchFoods } = useFoods();
 
   if (isLoading) {
-    return <p className="p-4 text-slate-600">読み込み中...</p>;
+    return <p className="p-4 text-center text-slate-600">読み込み中...</p>;
   }
 
   return (

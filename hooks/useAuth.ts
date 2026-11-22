@@ -38,7 +38,7 @@ export function useAuth() {
       }
 
       if (!data.token) {
-        setError("トークンを取得できませんでした");
+        setError("登録に失敗しました もう一度お試しください");
         return;
       }
 
@@ -70,7 +70,7 @@ export function useAuth() {
       }
 
       if (!data.token) {
-        setError("トークンを取得できませんでした");
+        setError("ログインに失敗しました もう一度お試しください");
         return;
       }
 

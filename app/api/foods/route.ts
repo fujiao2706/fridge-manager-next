@@ -16,13 +16,12 @@ export const POST = withAuth(async (request, _context, user) => {
   const { name, quantity } = body;
 
   if (typeof name !== "string" || !name.trim()) {
-    return NextResponse.json({ message: "name is required" }, { status: 400 });
+    return NextResponse.json({ message: "食材名は必須です" }, { status: 400 });
   }
 
-  //   if (typeof quantity !== "number" || Number.isNaN(quantity) || quantity < 0) {
-  if (typeof quantity !== "number" || quantity < 0) {
+  if (typeof quantity !== "number" || Number.isNaN(quantity) || quantity < 1) {
     return NextResponse.json(
-      { message: "quantity must be a number >= 0" },
+      { message: "数量は1以上の値を入力してください" },
       { status: 400 },
     );
   }

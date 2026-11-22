@@ -11,7 +11,6 @@ function getJwtSecret(): string {
 
 const DEFAULT_EXPIRES_IN = "7d";
 
-// JWT文字列を返す関数
 export function signToken(
   payload: AuthTokenPayload,
   expiresIn: SignOptions["expiresIn"] = DEFAULT_EXPIRES_IN,
@@ -19,7 +18,6 @@ export function signToken(
   return jwt.sign(payload, getJwtSecret(), { expiresIn });
 }
 
-// verifyメソッドはデコードされたpayloadを返す
 export function verifyToken(token: string): AuthTokenPayload {
   const decoded = jwt.verify(token, getJwtSecret());
 
