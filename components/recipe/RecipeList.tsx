@@ -17,7 +17,7 @@ export default function RecipeList() {
     <div className="grid grid-cols-1 gap-3 p-4 pb-24 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
       {recipes.length === 0 && (
         <p className="col-span-full text-center text-slate-600">
-          レシピは0件です
+          料理は0件です
         </p>
       )}
       {recipes.map((recipe) => (
